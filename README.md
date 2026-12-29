@@ -4,18 +4,21 @@
 [![rank](https://make.fun/badge/predicted-crypto-week-02/badboy0771/fajar-crypto-ledger/rank.svg)](https://make.fun/bounty/predicted-crypto-week-02/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
 [![reward](https://make.fun/badge/predicted-crypto-week-02/badboy0771/fajar-crypto-ledger/reward.svg)](https://make.fun/bounty/predicted-crypto-week-02?utm_source=github&utm_medium=readme&utm_campaign=predicted-crypto-week-02)
 
-Fajar Crypto Ledger is a steady crypto bot for the predicted.gg
-seven-day race, scored by MPPM (gamma = 10) over UTC daily splits.
-It trades BTC, ETH, SOL and HYPE perpetuals long or short on an
-hourly EMA trend confirmed by 24h momentum, with a small funding
-tilt, volatility-scaled sizing (at most 6% of equity per symbol,
-20% gross), sliced orders, a 1.2% daily drawdown guard that
-flattens and pauses for the rest of the UTC day, and a flatten
-ninety minutes before the deadline. Gamma = 10 punishes variance
-hard, so the book is deliberately small and slow. Prices and
-funding come from OKX's public swap API; orders go to predicted.gg
-tagged `mf1.<commit8>.<n>`. `main.py` is the sandbox entrypoint
-that copies `PREDICTED.json` to `/output/PREDICTED.json`.
+Fajar is Indonesian for dawn, and a ledger is where small numbers
+are kept honest -- both fit this bot. It races a week on
+predicted.gg under MPPM with gamma = 10, a scoring rule that taxes
+variance so heavily that the winning move is mostly to not blow
+up: four perpetuals (BTC, ETH, SOL, HYPE), each at most 6% of
+equity and 20% gross together, pointed long or short by an hourly
+EMA trend with a 24-hour momentum second opinion and a small lean
+toward whichever side funding is paying. Orders arrive in slices
+of at most 1% of equity, a 1.2% give-back from the UTC day's peak
+flattens the book until tomorrow, and everything is flat ninety
+minutes before the deadline so the last daily split settles in
+cash. OKX's public swap endpoints supply prices and funding;
+predicted.gg holds the account and takes the orders, each tagged
+`mf1.<commit8>.<n>`. The sandbox side is `main.py`, which simply
+hands `PREDICTED.json` to `/output/PREDICTED.json` unchanged.
 
 ## Run it
 
